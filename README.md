@@ -1,68 +1,76 @@
-# 归页 · Tab Tidy
+# Tab Tidy · 归页
 
-把同一网站的标签收到一个 Chrome 原生标签组里。只打开一页的网站共用一个灰色的 `↳ Other`，找页面时直接看标题就行。
+**English** · [简体中文](README.zh-CN.md)
 
-**[下载最新版 ZIP](https://github.com/HammerCloth/tab-tidy/releases/latest/download/tab-tidy.zip)** · [版本记录](https://github.com/HammerCloth/tab-tidy/releases) · [反馈问题](https://github.com/HammerCloth/tab-tidy/issues)
+Tab Tidy organizes each Chrome window by domain. Sites with two or more tabs get their own native Chrome group. Single tabs share a gray `↳ Other` group, so you can collapse them all with one click.
 
-适用于桌面版 Chrome 121 及以上版本。无需账号、服务器或 API Key。
+**[Download the latest ZIP](https://github.com/HammerCloth/tab-tidy/releases/latest/download/tab-tidy.zip)** · [Release notes](https://github.com/HammerCloth/tab-tidy/releases) · [Report an issue](https://github.com/HammerCloth/tab-tidy/issues)
 
-## 打开第二个页面，会发生什么？
+Desktop Chrome 121+ · Chinese interface · Runs locally without an account or API key
 
-假设你先打开了 `docs.example.com` 和 `example.org`，随后又打开了 `issues.example.com`。
+![Illustration of title sorting. API, Issue 2 and Issue 10 move into example.com. Blog and Notes from two other sites move into Other.](docs/tab-groups.svg)
 
-| 操作 | ↳ example.com | ↳ Other |
+## How groups change
+
+Open the docs at `docs.example.com` and a blog at `example.org`. Then open the issue tracker at `issues.example.com`.
+
+| What you do | ↳ example.com | ↳ Other |
 | --- | --- | --- |
-| 打开文档和博客 | 尚未建组 | 文档、博客 |
-| 再打开问题列表 | 文档、问题列表 | 博客 |
-| 关闭文档 | 自动撤组 | 问题列表、博客 |
+| Open the docs and blog | — | Blog, Docs |
+| Open the issue tracker | Docs, Issues | Blog |
+| Close the docs | — | Blog, Issues |
 
-每个窗口独立整理。点击 Chrome 标签栏上的组名即可折叠或展开。默认按页面标题升序排列，中文按拼音，英文忽略大小写，数字按自然顺序排列，例如「任务 2」排在「任务 10」前。各组按组内最靠前的标题排序。
+By default, tabs sort by title within each group. The first title in each group determines the order of the groups. Sorting ignores case, uses pinyin for Chinese, and puts “Issue 2” before “Issue 10”.
 
-## 安装与更新
+## Install or update
 
-> **首次加载就会整理已打开的普通窗口，并自动关闭多余的普通空白新标签页。** 其他重复网页需要你预览并确认后才会关闭。
+> **On first load, Tab Tidy organizes all regular windows and automatically closes extra blank New Tab pages.** Closing duplicate web pages requires your confirmation.
 
-1. 下载上方的 `tab-tidy.zip`，解压到一个长期保留的文件夹。使用源码时直接选择仓库里的 `extension/`。
-2. 在 Chrome 地址栏打开 `chrome://extensions/`，开启右上角的「开发者模式」。
-3. 点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。
-4. 在拼图菜单中固定「归页」，点击图标即可调整设置。
+1. Download and unzip `tab-tidy.zip` into a folder you plan to keep. If you cloned the repository, use its `extension/` folder directly.
+2. Open `chrome://extensions/` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder that directly contains `manifest.json`.
+4. Pin **归页** from Chrome’s Extensions menu. Click its icon to open the settings.
 
-更新时将新版解压到原文件夹，覆盖旧文件，再到扩展管理页点击「归页」卡片上的重新加载按钮。请保留该文件夹。
+To update, extract the latest ZIP over the files in the same folder. Click **Reload** on the extension card in `chrome://extensions/`. Keep the folder in place while the extension is installed.
 
-## 让标签栏按你的习惯工作
+## Quick guide to the Chinese controls
 
-- **只想偶尔整理**　关闭「自动整理所有普通窗口」，需要时点「整理当前窗口」。
-- **想自己管理某个组**　去掉组名前的 `↳ `（箭头和空格），归页就不会再按域名拆分或合并它。排序仍会影响手动组，想保留位置可选「不调整顺序」。
-- **想优先看最近使用的组**　可以选「最近访问的组在前」或「大组在前」。也可以只将空白页移到最右边。
-- **想保留多个新标签页**　关闭「每个窗口只留一个空白新标签页」。开启时优先保留当前使用的空白页，否则保留最近访问的一页。普通网页、应用弹窗 `about:blank` 和第三方扩展页不参与自动清理。
-- **想清理重复网页**　展开「合并重复标签」，核对保留页和待关闭的标签，取消勾选要留下的页面，再确认。只比较当前窗口中完整网址相同的页面，查询参数和 `#` 片段都参与比较。
-
-相同网址可能有不同的草稿或表单状态。归页不会读取或合并页面内容，请在关闭前保存。当前页、固定页、正在播放声音的标签、分屏和手动组中的标签受到保护，合并后可能仍有多个副本。
-
-## 隐私与权限
-
-扩展在本机解析域名，不上传网址或标题，不注入网页脚本。无痕窗口不参与整理。
-
-| 权限 | 用途 |
+| Goal | What to do |
 | --- | --- |
-| `tabs` | 读取标题、网址和标签状态，移动标签，关闭多余空白页及确认过的重复页 |
-| `tabGroups` | 查询、命名、着色和移动原生标签组 |
-| `storage` | 在本机保存自动整理、排序和空白页清理偏好 |
+| Organize only on demand | Turn off **自动整理所有普通窗口**. Click **整理当前窗口** when you want to tidy the current window. |
+| Change the order | Under **排序方式**, choose title, most recently visited group, largest group, blank tabs on the right, or no sorting, in that order. |
+| Manage a group yourself | Remove the leading `↳ ` from its name. Tab Tidy will leave membership alone. Select **不调整顺序** to preserve positions too. |
+| Keep several blank tabs | Turn off **每个窗口只留一个空白新标签页**. Otherwise, the active blank tab wins, followed by the most recently visited one. |
+| Review duplicates | Expand **合并重复标签**, uncheck any tabs you want to keep, then click **确认合并**. |
 
-## 本地开发
+Automatic cleanup only targets Chrome’s own blank New Tab pages. It skips ordinary websites, `about:blank` pop-ups and third-party extension pages.
 
-扩展使用 Manifest V3。源码已包含域名解析库，加载无需构建。使用 Node.js 22 或更高版本在仓库根目录运行测试。
+Duplicate review compares full URLs in the current window, including query strings and fragments. **Save your drafts first.** Two tabs can have the same address and different form data. Tab Tidy closes selected copies without combining their contents. Active, pinned, audible, split-view and manually grouped tabs are protected, so multiple copies can remain.
+
+## Privacy and permissions
+
+Tab Tidy processes URLs and titles locally. It skips incognito windows, injects no page scripts and sends no browsing data to a server.
+
+| Permission | Purpose |
+| --- | --- |
+| `tabs` | Read URLs, titles and tab state, move tabs, and close extra blank tabs or confirmed duplicates |
+| `tabGroups` | Find, name, color and move Chrome tab groups |
+| `storage` | Save organization, sorting and cleanup preferences locally |
+
+## Development
+
+The Manifest V3 extension includes its domain parser. Load `extension/` directly without a build step. To run the tests, use Node.js 22 or later from the repository root.
 
 ```sh
 npm test
 ```
 
-测试使用模拟的 Chrome API，覆盖分组迁移、标题排序、空白页和重复页保护。手动验证时，建议在单独的 Chrome 配置文件中加载 `extension/`，按上表检查分组，再打开两个相同网址确认合并预览。
+The tests use a simulated Chrome API. To check the behavior in Chrome, load the extension in a separate profile, follow the three steps in the grouping example, then open the same URL twice and review the duplicate list.
 
-`extension/worker.js` 负责调度，`groups.js` 和 `sorting.js` 处理分组与排序，`newtab.js` 和 `duplicates.js` 分别处理自动清理和手动合并。域名解析使用 [tldts](https://github.com/remusao/tldts)，版本锁定在 `package-lock.json`。
+In `extension/`, `worker.js` schedules work, `groups.js` and `sorting.js` organize tabs, and `newtab.js` and `duplicates.js` handle automatic cleanup and manual review. Domain parsing uses [tldts](https://github.com/remusao/tldts), pinned in `package-lock.json`.
 
-## 许可
+## License
 
-本项目原创代码与文档采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。除 Anthropic, PBC 及许可中定义的其他排除方外，允许遵守条款的个人和企业使用、修改、分发及商用。请在再分发时保留完整许可与版权声明。详见 [MITNC 项目](https://github.com/the-shop/mitnc)。
+Original code and documentation use [MITNC-1.0 (MIT + NO CLAUDE)](LICENSE). The license permits commercial use subject to its terms and excludes Anthropic, PBC and other defined parties. Keep the copyright and license notices when redistributing. See the [MITNC project](https://github.com/the-shop/mitnc) for background.
 
-随附的 tldts 和 tldts-core 沿用各自的 MIT 许可，见 [第三方声明](extension/LICENSES.txt)。
+Bundled tldts and tldts-core retain their MIT licenses. See [third-party notices](extension/LICENSES.txt).
