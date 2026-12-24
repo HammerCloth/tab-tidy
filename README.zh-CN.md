@@ -8,7 +8,13 @@
 
 适用于桌面版 Chrome 121 及以上版本。无需账号、服务器或 API Key。
 
+**横向标签栏**
+
 ![整理示意图：同站的 API、Issue 2、Issue 10 按标题排列，两个不同网站的单页 Blog 和 Notes 归入 Other](docs/tab-groups.svg)
+
+**纵向标签栏**
+
+![同一批标签纵向排列，example.com 的三个页面按标题排序，Blog 和 Notes 归入 Other。](docs/vertical-tabs.svg)
 
 ## 打开第二个页面，会发生什么？
 
