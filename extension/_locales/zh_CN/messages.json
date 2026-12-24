@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "归页 · 按主域名整理"
+  },
+  "description": {
+    "message": "按主域名分组，单页归入 Other，按页面标题排序，自动清理多余的新标签页，支持预览合并重复网页。"
+  },
+  "actionTitle": {
+    "message": "归页"
+  }
+}

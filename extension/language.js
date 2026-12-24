@@ -1,0 +1,67 @@
+export function resolveLanguage(choice, browserLanguage) {
+    if (choice === 'en' || choice === 'zh-CN') return choice;
+    return /^zh(?:[-_]|$)/i.test(browserLanguage) ? 'zh-CN' : 'en';
+}
+
+export const messages = {
+    en: {
+        name: 'Tab Tidy',
+        subtitle: 'Group tabs by domain',
+        language: 'Language',
+        auto: 'Follow Chrome',
+        enabled: 'Auto-organize all regular windows',
+        single: 'Keep one blank tab per window',
+        sort: 'Sort by',
+        title: 'Page title (A–Z)',
+        recent: 'Recent groups first',
+        size: 'Largest groups first',
+        blank: 'Blank tabs on the right only',
+        off: 'Keep current order',
+        help: 'Two tabs from one site form a group. Single tabs go to ↳ Other. Remove ↳ to manage a group yourself. Blank tab cleanup automatically closes extra new tabs.',
+        organize: 'Organize this window',
+        done: 'Window organized',
+        retry: 'Could not organize. Try again',
+        scan: 'Check for duplicates',
+        warning: 'Save drafts first. Check the tabs to close. Only exact URLs and Chrome new tabs in this window are compared. Numbers follow the tab order at scan time.',
+        confirm: n => `Close ${n} selected ${n === 1 ? 'tab' : 'tabs'}`,
+        choose: 'Select tabs to close',
+        duplicates: n => `Review duplicates · ${n} to close`,
+        empty: 'No duplicates to close',
+        keep: 'Keep',
+        close: 'Close',
+        untitled: 'Untitled',
+        closed: n => `Closed ${n} ${n === 1 ? 'tab' : 'tabs'}. Changed tabs were skipped.`,
+        failed: 'Could not finish. Check the remaining tabs.',
+        scanFailed: 'Scan failed. Reopen Tab Tidy.'
+    },
+    'zh-CN': {
+        name: '归页',
+        subtitle: '按主域名分组',
+        language: '界面语言',
+        auto: '跟随 Chrome',
+        enabled: '自动整理所有普通窗口',
+        single: '每个窗口只留一个空白新标签页',
+        sort: '排序方式',
+        title: '按页面标题升序',
+        recent: '最近访问的组在前',
+        size: '大组在前，空白页靠右',
+        blank: '仅空白页靠右',
+        off: '不调整顺序',
+        help: '同一主域名满两个标签时独立成组，只有一个时归入 ↳ Other。开启空白页清理后会自动关闭多余的普通新标签页。去掉组名开头的 ↳ 即可接管该组。',
+        organize: '整理当前窗口',
+        done: '已整理当前窗口',
+        retry: '整理中断，点击重试',
+        scan: '检查重复标签',
+        warning: '仅合并当前窗口内完整网址相同的网页或 Chrome 新标签页。勾选要关闭的标签，先保存表单或草稿。标签编号按扫描时从左到右排列。',
+        confirm: n => `确认合并，关闭 ${n} 个标签`,
+        choose: '请选择要关闭的标签',
+        duplicates: n => `合并重复标签 · 可关闭 ${n} 个`,
+        empty: '没有可合并的重复标签',
+        keep: '保留',
+        close: '关闭',
+        untitled: '无标题',
+        closed: n => `已关闭 ${n} 个标签，状态变化的标签已跳过。`,
+        failed: '未能完成合并，请核对剩余标签。',
+        scanFailed: '检查失败，请重新打开插件'
+    }
+};

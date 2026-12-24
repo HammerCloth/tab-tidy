@@ -6,7 +6,7 @@ Tab Tidy organizes each Chrome window by domain. Sites with two or more tabs get
 
 **[Download the latest ZIP](https://github.com/HammerCloth/tab-tidy/releases/latest/download/tab-tidy.zip)** · [Release notes](https://github.com/HammerCloth/tab-tidy/releases) · [Report an issue](https://github.com/HammerCloth/tab-tidy/issues)
 
-Desktop Chrome 121+ · Chinese interface · Runs locally without an account or API key
+Desktop Chrome 121+ · English & Simplified Chinese · Runs locally without an account or API key
 
 **Horizontal tabs**
 
@@ -35,19 +35,21 @@ By default, tabs sort by title within each group. The first title in each group 
 1. Download and unzip `tab-tidy.zip` into a folder you plan to keep. If you cloned the repository, use its `extension/` folder directly.
 2. Open `chrome://extensions/` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder that directly contains `manifest.json`.
-4. Pin **归页** from Chrome’s Extensions menu. Click its icon to open the settings.
+4. Pin **Tab Tidy** from Chrome’s Extensions menu. Click its icon to open the settings.
 
 To update, extract the latest ZIP over the files in the same folder. Click **Reload** on the extension card in `chrome://extensions/`. Keep the folder in place while the extension is installed.
 
-## Quick guide to the Chinese controls
+## Settings
+
+The popup follows Chrome by default. Chinese browser locales use Simplified Chinese. Other locales use English. Choose **English**, **简体中文** or **Follow Chrome** under **Language**. Your choice is saved on this device. Chrome controls the extension name and toolbar tooltip separately.
 
 | Goal | What to do |
 | --- | --- |
-| Organize only on demand | Turn off **自动整理所有普通窗口**. Click **整理当前窗口** when you want to tidy the current window. |
-| Change the order | Under **排序方式**, choose title, most recently visited group, largest group, blank tabs on the right, or no sorting, in that order. |
-| Manage a group yourself | Remove the leading `↳ ` from its name. Tab Tidy will leave membership alone. Select **不调整顺序** to preserve positions too. |
-| Keep several blank tabs | Turn off **每个窗口只留一个空白新标签页**. Otherwise, the active blank tab wins, followed by the most recently visited one. |
-| Review duplicates | Expand **合并重复标签**, uncheck any tabs you want to keep, then click **确认合并**. |
+| Organize only on demand | Turn off **Auto-organize all regular windows**. Click **Organize this window** when you want to tidy the current window. |
+| Change the order | Under **Sort by**, choose title, most recently visited group, largest group, blank tabs on the right, or no sorting, in that order. |
+| Manage a group yourself | Remove the leading `↳ ` from its name. Tab Tidy will leave membership alone. Select **Keep current order** to preserve positions too. |
+| Keep several blank tabs | Turn off **Keep one blank tab per window**. Otherwise, the active blank tab wins, followed by the most recently visited one. |
+| Review duplicates | Expand **Review duplicates**, uncheck any tabs you want to keep, then check the count on the **Close** button before clicking it. |
 
 Automatic cleanup only targets Chrome’s own blank New Tab pages. It skips ordinary websites, `about:blank` pop-ups and third-party extension pages.
 

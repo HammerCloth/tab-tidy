@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
-<title>归页</title>
+<title data-text="name">Tab Tidy</title>
 <style>
-body{width:322px;margin:0;padding:20px;color:#193835;background:#f7faf8;font:14px system-ui}
+body{width:348px;margin:0;padding:20px;color:#193835;background:#f7faf8;font:14px system-ui}
 header,label{display:flex;align-items:center;justify-content:space-between}
-strong{font-size:20px}small{color:#54706a}label{margin-top:18px;font-weight:600}
-input.switch{appearance:none;width:36px;height:21px;border-radius:22px;background:#9baaa9;cursor:pointer}
+strong{font-size:20px}small{color:#54706a}label{gap:10px;margin-top:14px;font-weight:600}
+input.switch{appearance:none;flex:none;width:36px;height:21px;border-radius:22px;background:#9baaa9;cursor:pointer}
 input.switch:checked{background:#087969}input.switch:before{content:"";display:block;background:white;width:15px;height:15px;border-radius:50%;margin:3px}
 input.switch:checked:before{transform:translateX(15px)}
 p{color:#526663;line-height:1.65;font-size:13px;margin:8px 0 16px}
@@ -14,7 +14,7 @@ button{padding:11px;width:100%;background:#096e60;color:white;border:none;border
 button:hover{background:#07594e}button:disabled{opacity:.7}
 section{border-top:1px solid #dbe5e2;margin-top:18px;padding-top:14px}
 summary{cursor:pointer;font-weight:600;padding:4px 0}
-#items{max-height:200px;overflow:auto;margin-bottom:12px}
+#items{max-height:155px;overflow:auto;margin-bottom:12px}
 article{background:white;padding:10px;border-radius:8px;margin:5px 0}
 article small,article b{display:block;overflow-wrap:anywhere}
 article label{justify-content:start;gap:6px;font-weight:400;margin:6px 0 0;overflow-wrap:anywhere}
@@ -22,24 +22,29 @@ article input{flex:none;accent-color:#096e60}
 #merge{background:#944326}#result{display:block;margin-top:6px}
 select{background:white;color:inherit;padding:6px;border:1px solid #cadaD6;border-radius:6px;font:inherit}
 </style>
-<header><strong>归页</strong><small>按主域名分组</small></header>
-<label>自动整理所有普通窗口<input class="switch" id="enabled" type="checkbox" disabled></label>
-<label>每个窗口只留一个空白新标签页<input class="switch" id="singleBlank" type="checkbox" disabled></label>
-<label>排序方式<select id="order" disabled>
-<option value="title">按页面标题升序</option>
-<option value="recent">最近访问的组在前</option>
-<option value="size">大组在前，空白页靠右</option>
-<option value="blank">仅空白页靠右</option>
-<option value="off">不调整顺序</option>
+<header><strong data-text="name"></strong><small data-text="subtitle"></small></header>
+<label><span data-text="language"></span><select id="language" disabled>
+<option value="auto" data-text="auto"></option>
+<option value="en" lang="en">English</option>
+<option value="zh-CN" lang="zh-CN">简体中文</option>
 </select></label>
-<p>同一主域名满两个标签时独立成组，只有一个时归入 ↳ Other。开启空白页清理后会自动关闭多余的普通新标签页。保留固定标签和手动组，去掉组名开头的 ↳ 即可接管该组。</p>
-<button>整理当前窗口</button>
+<label><span data-text="enabled"></span><input class="switch" id="enabled" type="checkbox" disabled></label>
+<label><span data-text="single"></span><input class="switch" id="singleBlank" type="checkbox" disabled></label>
+<label><span data-text="sort"></span><select id="order" disabled>
+<option value="title" data-text="title"></option>
+<option value="recent" data-text="recent"></option>
+<option value="size" data-text="size"></option>
+<option value="blank" data-text="blank"></option>
+<option value="off" data-text="off"></option>
+</select></label>
+<p data-text="help"></p>
+<button id="organize" data-text="organize" disabled></button>
 <section>
 <details>
-<summary>检查重复标签</summary>
-<p>仅合并当前窗口内完整网址相同的网页或 Chrome 新标签页。勾选要关闭的标签，先保存表单或草稿。标签编号按扫描时从左到右排列。</p>
+<summary data-text="scan"></summary>
+<p data-text="warning"></p>
 <div id="items"></div>
-<button id="merge" disabled>确认合并</button>
+<button id="merge" disabled></button>
 </details>
 <small id="result" role="status"></small>
 </section>

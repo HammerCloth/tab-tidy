@@ -1,8 +1,37 @@
+import { scan, merge } from './duplicates.js';
+import { messages, resolveLanguage } from './language.js';
+
+const language = document.querySelector('#language');
+const labels = new Map();
+let strings;
+
+function label(element, render) {
+    labels.set(element, render);
+    element.textContent = render(strings);
+}
+
+function translate() {
+    const locale = resolveLanguage(language.value, chrome.i18n.getUILanguage());
+    document.documentElement.lang = locale;
+    strings = messages[locale];
+    for (const node of document.querySelectorAll('[data-text]')) {
+        node.textContent = strings[node.dataset.text];
+    }
+    for (const [element, render] of labels) element.textContent = render(strings);
+}
+
 const singleBlank = document.querySelector('#singleBlank');
 const order = document.querySelector('#order');
 const toggle = document.querySelector('input');
-const button = document.querySelector('button');
-const settings = await chrome.storage.local.get({ enabled: true, order: 'title', singleBlank: true });
+const button = document.querySelector('#organize');
+const settings = await chrome.storage.local.get({ enabled: true, order: 'title', singleBlank: true, language: 'auto' });
+language.value = settings.language;
+translate();
+language.disabled = false;
+language.onchange = () => {
+    translate();
+    return chrome.storage.local.set({ language: language.value });
+};
 toggle.checked = settings.enabled;
 singleBlank.checked = settings.singleBlank;
 singleBlank.disabled = false;
@@ -15,6 +44,7 @@ order.onchange = () => {
 };
 toggle.disabled = false;
 toggle.onchange = () => chrome.storage.local.set({ enabled: toggle.checked });
+button.disabled = false;
 button.onclick = async () => {
     button.disabled = true;
     try {
@@ -22,15 +52,13 @@ button.onclick = async () => {
         const ok = await chrome.runtime.sendMessage({ action: 'organize', windowId: id });
         details.open = false;
         await refresh().catch(scanFailed);
-        button.textContent = ok ? '已整理当前窗口' : '整理中断，点击重试';
+        label(button, t => ok ? t.done : t.retry);
     } catch {
-        button.textContent = '整理中断，点击重试';
+        label(button, t => t.retry);
     } finally {
         button.disabled = false;
     }
 };
-
-import { scan, merge } from './duplicates.js';
 
 const details = document.querySelector('details');
 const summary = document.querySelector('summary');
@@ -48,11 +76,14 @@ details.ontoggle = () => {
 function updateCount() {
     const count = [...selected.values()].filter(box => box.checked).length;
     confirm.disabled = !count;
-    confirm.textContent = count ? `确认合并，关闭 ${count} 个标签` : '请选择要关闭的标签';
+    label(confirm, t => count ? t.confirm(count) : t.choose);
 }
 
 async function refresh() {
     confirm.disabled = true;
+    for (const element of labels.keys()) {
+        if (items.contains(element)) labels.delete(element);
+    }
     items.replaceChildren();
     selected.clear();
     const request = ++revision;
@@ -60,13 +91,13 @@ async function refresh() {
     if (revision !== request) return;
     plans = next;
     const count = plans.reduce((sum, p) => sum + p.close.length, 0);
-    summary.textContent = count ? `合并重复标签 · 可关闭 ${count} 个` : '没有可合并的重复标签';
+    label(summary, t => count ? t.duplicates(count) : t.empty);
     for (const { url, keep, close } of plans) {
         const card = document.createElement('article');
         const address = document.createElement('small');
         address.textContent = url;
         const title = document.createElement('b');
-        title.textContent = `保留 #${keep.index + 1} · ${keep.title || '无标题'}`;
+        label(title, t => `${t.keep} #${keep.index + 1} · ${keep.title || t.untitled}`);
         card.append(title, address);
         for (const tab of close) {
             const row = document.createElement('label');
@@ -75,7 +106,9 @@ async function refresh() {
             box.checked = true;
             box.onchange = updateCount;
             selected.set(tab.id, box);
-            row.append(box, `关闭 #${tab.index + 1} · ${tab.title || '无标题'}`);
+            const caption = document.createElement('span');
+            label(caption, t => `${t.close} #${tab.index + 1} · ${tab.title || t.untitled}`);
+            row.append(box, caption);
             card.append(row);
         }
         items.append(card);
@@ -90,16 +123,16 @@ confirm.onclick = async () => {
     const chosen = plans.map(p => ({ ...p, close: p.close.filter(t => selected.get(t.id).checked) }));
     try {
         const count = await merge(chrome, windowId, chosen);
-        result.textContent = `已关闭 ${count} 个标签，状态变化的标签已跳过。`;
+        label(result, t => t.closed(count));
     } catch {
-        result.textContent = '未能完成合并，请核对剩余标签。';
+        label(result, t => t.failed);
     }
     details.open = false;
     await refresh().catch(scanFailed);
 };
 
 function scanFailed() {
-    summary.textContent = '检查失败，请重新打开插件';
+    label(summary, t => t.scanFailed);
     confirm.hidden = true;
 }
 await refresh().catch(scanFailed);

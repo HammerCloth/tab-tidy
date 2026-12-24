@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Tab Tidy · Group tabs by domain"
+  },
+  "description": {
+    "message": "Group tabs by domain, sort by title, tidy up blank tabs and review duplicates before closing them."
+  },
+  "actionTitle": {
+    "message": "Tab Tidy"
+  }
+}

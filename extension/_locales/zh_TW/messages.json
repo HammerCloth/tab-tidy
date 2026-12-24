@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "歸頁 · 按主網域整理"
+  },
+  "description": {
+    "message": "按主網域分組、依標題排序、自動清理多餘的新分頁，並預覽重複分頁。"
+  },
+  "actionTitle": {
+    "message": "歸頁"
+  }
+}
