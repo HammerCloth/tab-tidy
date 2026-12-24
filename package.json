@@ -1,0 +1,12 @@
+{
+  "name": "tab-tidy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "tldts": "7.6.10"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

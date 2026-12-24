@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "归页 · 按主域名整理",
+  "description": "按主域名分组，单页归入 Other，按页面标题排序，自动清理多余的新标签页，支持预览合并重复网页。",
+  "version": "1.4.0",
+  "minimum_chrome_version": "121",
+  "permissions": ["tabs", "tabGroups", "storage"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "action": {"default_title": "归页", "default_popup": "popup.html"}
+}
