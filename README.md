@@ -8,6 +8,8 @@ Tab Tidy organizes each Chrome window by domain. Sites with two or more tabs get
 
 Desktop Chrome 121+ · English & Simplified Chinese · Runs locally without an account or API key
 
+![Tab Tidy in Chrome with vertical tabs grouped by domain. GitHub issues appear in numerical order, and single tabs share the Other group.](docs/tab-tidy.png)
+
 **Horizontal tabs**
 
 ![Illustration of title sorting. API, Issue 2 and Issue 10 move into example.com. Blog and Notes from two other sites move into Other.](docs/tab-groups.svg)

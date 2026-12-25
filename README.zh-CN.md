@@ -8,6 +8,8 @@
 
 适用于桌面版 Chrome 121 及以上版本。无需账号、服务器或 API Key。
 
+![归页在 Chrome 纵向标签栏中的分组示意图，GitHub 组内 Issue 2 排在 Issue 10 前，单页网站归入 Other。](docs/tab-tidy.png)
+
 **横向标签栏**
 
 ![整理示意图：同站的 API、Issue 2、Issue 10 按标题排列，两个不同网站的单页 Blog 和 Notes 归入 Other](docs/tab-groups.svg)
